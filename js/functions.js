@@ -351,6 +351,9 @@ function cs1SubmitForm() {
       d = $("#danceCategory").val(),
       a = $("#cs1Address").val();
 
+  // Show loading
+  $("#cs1-loading").fadeIn(200);
+
   $.ajax({
     type: "POST",
     url: "./php/contact.php",
@@ -362,6 +365,7 @@ function cs1SubmitForm() {
       cs1Address: a,
     },
     success: function(response) {
+      $("#cs1-loading").fadeOut(200); // Hide loading
       if (response.includes("Thank you")) {
         cs1Success();
       } else {
@@ -370,11 +374,13 @@ function cs1SubmitForm() {
       }
     },
     error: function() {
+      $("#cs1-loading").fadeOut(200); // Hide loading
       cs1Error();
       cs1SubmitMSG(false, "Something went wrong. Please try again.");
     },
   });
 }
+
 
 function cs1Success() {
   var s = csNotifications.data("success-msg"),
