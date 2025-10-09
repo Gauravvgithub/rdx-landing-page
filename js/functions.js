@@ -328,14 +328,14 @@ function formCTASubscribe1() {
       cs1Email: { required: true, email: true },
       cs1PhoneNum: { required: true, number: true, minlength: 10, maxlength: 10 },
       danceCategory: { required: true },
-      cs1Address: { required: true, minlength: 5 },
+      cs1Address: { required: true, minlength: 3 },
     },
     messages: {
       cs1Name: { required: "Please enter your name", minlength: "Name must be at least 3 characters" },
       cs1Email: { required: "Please enter your email", email: "Please enter a valid email" },
       cs1PhoneNum: { required: "Please enter your phone number", number: "Phone number must be numeric", minlength: "Phone number must be 10 digits", maxlength: "Phone number cannot exceed 10 digits" },
       danceCategory: { required: "Please select your dance category" },
-      cs1Address: { required: "Please enter your address", minlength: "Address must be at least 5 characters" },
+      cs1Address: { required: "Please enter your address", minlength: "Address must be at least 3 characters" },
     },
     // ✅ This runs only when form is valid
     submitHandler: function(form) {
@@ -394,8 +394,8 @@ function cs1Success() {
     .css("opacity", 0)
     .slideDown(300)
     .animate({ opacity: 1 }, 300)
-    .delay(3000) // wait 3 seconds before redirect
-    .slideUp(400, function() {
+    // .delay(3000) // wait 3 seconds before redirect
+    .slideUp(200, function() {
         // Redirect to payment page after notification hides
         window.location.href = "https://rzp.io/rzp/LCnF00F";
     });
