@@ -326,32 +326,50 @@ function formCTASubscribe1() {
     rules: {
       cs1Name: { required: true, minlength: 3 },
       cs1Email: { required: true, email: true },
-      cs1PhoneNum: { required: true, number: true, minlength: 10, maxlength: 10 },
+      cs1PhoneNum: {
+        required: true,
+        number: true,
+        minlength: 10,
+        maxlength: 10,
+      },
       danceCategory: { required: true },
       cs1Address: { required: true, minlength: 3 },
     },
     messages: {
-      cs1Name: { required: "Please enter your name", minlength: "Name must be at least 3 characters" },
-      cs1Email: { required: "Please enter your email", email: "Please enter a valid email" },
-      cs1PhoneNum: { required: "Please enter your phone number", number: "Phone number must be numeric", minlength: "Phone number must be 10 digits", maxlength: "Phone number cannot exceed 10 digits" },
+      cs1Name: {
+        required: "Please enter your name",
+        minlength: "Name must be at least 3 characters",
+      },
+      cs1Email: {
+        required: "Please enter your email",
+        email: "Please enter a valid email",
+      },
+      cs1PhoneNum: {
+        required: "Please enter your phone number",
+        number: "Phone number must be numeric",
+        minlength: "Phone number must be 10 digits",
+        maxlength: "Phone number cannot exceed 10 digits",
+      },
       danceCategory: { required: "Please select your dance category" },
-      cs1Address: { required: "Please enter your address", minlength: "Address must be at least 3 characters" },
+      cs1Address: {
+        required: "Please enter your address",
+        minlength: "Address must be at least 3 characters",
+      },
     },
-    // ✅ This runs only when form is valid
-    submitHandler: function(form) {
+    submitHandler: function (form) {
       cs1SubmitForm();
-    }
+    },
   });
 }
 
 function cs1SubmitForm() {
   var s = $("#cs1Name").val(),
-      i = $("#cs1Email").val(),
-      c = $("#cs1PhoneNum").val(),
-      d = $("#danceCategory").val(),
-      a = $("#cs1Address").val();
+    i = $("#cs1Email").val(),
+    c = $("#cs1PhoneNum").val(),
+    d = $("#danceCategory").val(),
+    a = $("#cs1Address").val();
 
-  // Show loading
+  // Show loading spinner
   $("#cs1-loading").fadeIn(200);
 
   $.ajax({
@@ -364,43 +382,23 @@ function cs1SubmitForm() {
       danceCategory: d,
       cs1Address: a,
     },
-    success: function(response) {
-      $("#cs1-loading").fadeOut(200); // Hide loading
+    success: function (response) {
+      $("#cs1-loading").fadeOut(200);
       if (response.includes("Thank you")) {
-        cs1Success();
+        // ✅ Redirect immediately after success
+        window.location.href = "https://rzp.io/rzp/LCnF00F";
       } else {
         cs1Error();
         cs1SubmitMSG(false, response);
       }
     },
-    error: function() {
-      $("#cs1-loading").fadeOut(200); // Hide loading
+    error: function () {
+      $("#cs1-loading").fadeOut(200);
       cs1Error();
       cs1SubmitMSG(false, "Something went wrong. Please try again.");
     },
   });
 }
-
-
-function cs1Success() {
-  var s = csNotifications.data("success-msg"),
-      i = s || "Thank you for your submission :)";
-
-  // Reset the form
-  $("#form-cta-subscribe-1")[0].reset();
-  cs1SubmitMSG(true, '<i class="cs-success-icon fas fa-check"></i>' + i);
-  $(".cs-notifications-content").addClass("sent");
-  csNotifications
-    .css("opacity", 0)
-    .slideDown(300)
-    .animate({ opacity: 1 }, 300)
-    // .delay(3000) // wait 3 seconds before redirect
-    .slideUp(200, function() {
-        // Redirect to payment page after notification hides
-        window.location.href = "https://rzp.io/rzp/LCnF00F";
-    });
-}
-
 
 function cs1Error() {
   csNotifications.css("opacity", 0);
@@ -422,11 +420,10 @@ function cs1SubmitMSG(success, msg) {
   csNotifications.children(".cs-notifications-content").html(msg);
 }
 
-// Initialize form validation
-$(document).ready(function() {
+// Initialize
+$(document).ready(function () {
   formCTASubscribe1();
 });
-
 
 // *** Counter Stats *** //
 function counterStats() {
